@@ -1,0 +1,92 @@
+[debug] [2026-05-31T13:33:38.072Z] ----------------------------------------------------------------------
+[debug] [2026-05-31T13:33:38.082Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\muzeb\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js init hosting
+[debug] [2026-05-31T13:33:38.082Z] CLI Version:   15.19.0
+[debug] [2026-05-31T13:33:38.082Z] Platform:      win32
+[debug] [2026-05-31T13:33:38.082Z] Node Version:  v24.16.0
+[debug] [2026-05-31T13:33:38.083Z] Time:          Sun May 31 2026 19:03:38 GMT+0530 (India Standard Time)
+[debug] [2026-05-31T13:33:38.083Z] ----------------------------------------------------------------------
+[debug] 
+[info] 
+     ######## #### ########  ######## ########     ###     ######  ########
+     ##        ##  ##     ## ##       ##     ##  ##   ##  ##       ##
+     ######    ##  ########  ######   ########  #########  ######  ######
+     ##        ##  ##    ##  ##       ##     ## ##     ##       ## ##
+     ##       #### ##     ## ######## ########  ##     ##  ######  ########
+
+You're about to initialize a Firebase project in this directory:
+
+  C:\Users\muzeb\OneDrive\Documents\backup SUCCESSR\SUCCESSR
+
+[info] 
+=== Project Setup
+[info] 
+[info] First, let's associate this project directory with a Firebase project.
+[info] You can create multiple project aliases by running firebase use --add, 
+[info] 
+[debug] [2026-05-31T13:34:02.644Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-05-31T13:34:02.645Z] > authorizing via signed-in user (muzebmaliko1@gmail.com)
+[debug] [2026-05-31T13:34:02.646Z] Checked if tokens are valid: true, expires at: 1780237960558
+[debug] [2026-05-31T13:34:02.646Z] Checked if tokens are valid: true, expires at: 1780237960558
+[debug] [2026-05-31T13:34:02.647Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects pageSize=100
+[debug] [2026-05-31T13:34:06.679Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects 200
+[debug] [2026-05-31T13:34:06.679Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects [omitted]
+[info] 
+=== Hosting Setup
+[debug] [2026-05-31T13:34:28.887Z] Checked if tokens are valid: true, expires at: 1780237960558
+[debug] [2026-05-31T13:34:28.887Z] Checked if tokens are valid: true, expires at: 1780237960558
+[debug] [2026-05-31T13:34:28.887Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/successr-97273 [none]
+[debug] [2026-05-31T13:34:29.719Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/successr-97273 200
+[debug] [2026-05-31T13:34:29.719Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/successr-97273 {"projectId":"successr-97273","projectNumber":"487161436346","displayName":"SUCCESSR","name":"projects/successr-97273","resources":{"hostingSite":"successr-97273"},"state":"ACTIVE","etag":"1_aab8421b-30b7-4398-93bb-497bc4821e05"}
+[info] 
+[info] Your public directory is the folder (relative to your project directory) that
+[info] will contain Hosting assets to be uploaded with firebase deploy. If you
+[info] have a build process for your assets, use your build's output directory.
+[info] 
+[info] 
+[info] i  Didn't detect a .git folder. Assuming C:\Users\muzeb\OneDrive\Documents\backup SUCCESSR\SUCCESSR is the project root. 
+[info] i  Authorizing with GitHub to upload your service account to a GitHub repository's secrets store. 
+[info] 
+[info] Visit this URL on this device to log in:
+[info] https://github.com/login/oauth/authorize?client_id=89cf50f02ac6aaed3484&state=786573640&redirect_uri=http%3A%2F%2Flocalhost%3A9005&scope=read%3Auser%20repo%20public_repo
+[info] 
+[info] Waiting for authentication...
+[debug] [2026-05-31T13:42:41.347Z] >>> [apiv2][query] POST https://github.com/login/oauth/access_token [none]
+[debug] [2026-05-31T13:42:41.347Z] >>> [apiv2][body] POST https://github.com/login/oauth/access_token [stream]
+[debug] [2026-05-31T13:42:41.932Z] <<< [apiv2][status] POST https://github.com/login/oauth/access_token 200
+[debug] [2026-05-31T13:42:41.932Z] <<< [apiv2][body] POST https://github.com/login/oauth/access_token {"access_token":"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","token_type":"bearer","scope":"read:user,repo"}
+[debug] [2026-05-31T13:42:41.937Z] >>> [apiv2][query] GET https://api.github.com/user [none]
+[debug] [2026-05-31T13:42:42.591Z] <<< [apiv2][status] GET https://api.github.com/user 200
+[debug] [2026-05-31T13:42:42.591Z] <<< [apiv2][body] GET https://api.github.com/user {"login":"muzebmalik","id":196533712,"node_id":"U_kgDOC7bd0A","avatar_url":"https://avatars.githubusercontent.com/u/196533712?v=4","gravatar_id":"","url":"https://api.github.com/users/muzebmalik","html_url":"https://github.com/muzebmalik","followers_url":"https://api.github.com/users/muzebmalik/followers","following_url":"https://api.github.com/users/muzebmalik/following{/other_user}","gists_url":"https://api.github.com/users/muzebmalik/gists{/gist_id}","starred_url":"https://api.github.com/users/muzebmalik/starred{/owner}{/repo}","subscriptions_url":"https://api.github.com/users/muzebmalik/subscriptions","organizations_url":"https://api.github.com/users/muzebmalik/orgs","repos_url":"https://api.github.com/users/muzebmalik/repos","events_url":"https://api.github.com/users/muzebmalik/events{/privacy}","received_events_url":"https://api.github.com/users/muzebmalik/received_events","type":"User","user_view_type":"private","site_admin":false,"name":null,"company":null,"blog":"","location":null,"email":null,"hireable":null,"bio":null,"twitter_username":null,"notification_email":null,"public_repos":2,"public_gists":0,"followers":0,"following":0,"created_at":"2025-01-26T12:55:29Z","updated_at":"2026-05-31T13:40:10Z","private_gists":0,"total_private_repos":1,"owned_private_repos":1,"disk_usage":59865,"collaborators":0,"two_factor_authentication":false,"plan":{"name":"free","space":976562499,"collaborators":0,"private_repos":10000}}
+[info] 
+[info] +  Success! Logged into GitHub as muzebmalik 
+[info] 
+[debug] [2026-05-31T13:52:42.612Z] >>> [apiv2][query] GET https://api.github.com/repos//actions/secrets/public-key type=owner
+[debug] [2026-05-31T13:52:43.165Z] <<< [apiv2][status] GET https://api.github.com/repos//actions/secrets/public-key 404
+[debug] [2026-05-31T13:52:43.165Z] <<< [apiv2][body] GET https://api.github.com/repos//actions/secrets/public-key {"message":"Not Found","documentation_url":"https://docs.github.com/rest","status":"404"}
+[info] 
+[info] 
+[error] !  The provided authorization cannot be used with this repository. If this repository is in an organization, did you remember to grant access? 
+[info] 
+[info] i  Action required: Visit this URL to ensure access has been granted to the appropriate organization(s) for the Firebase CLI GitHub OAuth App: 
+[info] https://github.com/settings/connections/applications/89cf50f02ac6aaed3484
+[info] 
+[debug] [2026-05-31T13:55:23.339Z] >>> [apiv2][query] GET https://api.github.com/repos/n/actions/secrets/public-key type=owner
+[debug] [2026-05-31T13:55:23.793Z] <<< [apiv2][status] GET https://api.github.com/repos/n/actions/secrets/public-key 404
+[debug] [2026-05-31T13:55:23.793Z] <<< [apiv2][body] GET https://api.github.com/repos/n/actions/secrets/public-key {"message":"Not Found","documentation_url":"https://docs.github.com/rest","status":"404"}
+[info] 
+[info] 
+[error] !  The provided authorization cannot be used with this repository. If this repository is in an organization, did you remember to grant access? 
+[info] 
+[info] i  Action required: Visit this URL to ensure access has been granted to the appropriate organization(s) for the Firebase CLI GitHub OAuth App: 
+[info] https://github.com/settings/connections/applications/89cf50f02ac6aaed3484
+[info] 
+[debug] [2026-05-31T13:56:12.830Z] >>> [apiv2][query] GET https://api.github.com/repos/successr/repository/actions/secrets/public-key type=owner
+[debug] [2026-05-31T13:56:13.388Z] <<< [apiv2][status] GET https://api.github.com/repos/successr/repository/actions/secrets/public-key 404
+[debug] [2026-05-31T13:56:13.388Z] <<< [apiv2][body] GET https://api.github.com/repos/successr/repository/actions/secrets/public-key {"message":"Not Found","documentation_url":"https://docs.github.com/rest/actions/secrets#get-a-repository-public-key","status":"404"}
+[info] 
+[info] 
+[error] !  The provided authorization cannot be used with this repository. If this repository is in an organization, did you remember to grant access? 
+[info] 
+[info] i  Action required: Visit this URL to ensure access has been granted to the appropriate organization(s) for the Firebase CLI GitHub OAuth App: 
+[info] https://github.com/settings/connections/applications/89cf50f02ac6aaed3484
+[info] 
