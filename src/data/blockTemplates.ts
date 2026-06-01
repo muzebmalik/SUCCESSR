@@ -58,11 +58,14 @@ export function templateToBlock(
     endTime: template.endTime,
     goalId,
     activeDays: [0, 1, 2, 3, 4, 5, 6],
+    state: 'neutral' as const,
+    expanded: false,
     tasks: template.defaultTasks.map((title, order) => ({
       id: crypto.randomUUID(),
       title,
       goalId,
       order,
+      state: 'neutral' as const,
     })),
   }
 }

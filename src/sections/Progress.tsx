@@ -20,7 +20,7 @@ import {
 } from '../utils/stats'
 
 export function Progress() {
-  const { state, isRoutineTaskDone } = useApp()
+  const { state, getRoutineTaskState } = useApp()
   const dow = dayOfWeek()
   const streak = computeStreak(state.dailyLogs)
   const progress = getOverallProgress(state, dow)
@@ -29,7 +29,7 @@ export function Progress() {
 
   const activeRoutines = state.routines.filter((r) => r.activeDays.includes(dow))
   const todayTasks = activeRoutines.flatMap((r) => r.tasks)
-  const doneCount = todayTasks.filter((t) => isRoutineTaskDone(t.id)).length
+  const doneCount = todayTasks.filter((t) => getRoutineTaskState(t.id) === 'completed').length
   const totalTasks = todayTasks.length
   const allDone = totalTasks > 0 && doneCount === totalTasks
 
@@ -141,7 +141,7 @@ export function Progress() {
         ) : (
           <div className="routine-pills">
             {activeRoutines.map((r) => {
-              const done = r.tasks.filter((t) => isRoutineTaskDone(t.id)).length
+              const done = r.tasks.filter((t) => getRoutineTaskState(t.id) === 'completed').length
               const total = r.tasks.length
               const pct = total ? Math.round((done / total) * 100) : 0
               return (

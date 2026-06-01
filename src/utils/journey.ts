@@ -41,7 +41,7 @@ export function getJourneyConnectionStatus(state: AppState): JourneyConnectionSt
 }
 
 export function logHasActivity(log: AppState['dailyLogs'][0]): boolean {
-  return log.completedRoutineTasks.length > 0 || log.completedGoalSteps.length > 0
+  return Object.keys(log.routineTaskStates).length > 0 || log.completedGoalSteps.length > 0
 }
 
 export function hasActivityOnDate(state: AppState, dateKey: string): boolean {

@@ -23,7 +23,9 @@ function block(
     endTime,
     goalId,
     activeDays: DAYS,
-    tasks: tasks.map((t, i) => ({ ...t, order: i, goalId: t.goalId ?? goalId })),
+    state: 'neutral' as const,
+    expanded: false,
+    tasks: tasks.map((t, i) => ({ ...t, order: i, goalId: t.goalId ?? goalId, state: 'neutral' as const })),
   }
 }
 

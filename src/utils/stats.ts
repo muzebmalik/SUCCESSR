@@ -5,14 +5,15 @@ export function getTodayLog(state: AppState) {
   const key = todayKey()
   return state.dailyLogs.find((l) => l.date === key) ?? {
     date: key,
-    completedRoutineTasks: [],
+    routineTaskStates: {},
+    routineBlockStates: {},
     completedGoalSteps: [],
   }
 }
 
 export function computeStreak(dailyLogs: AppState['dailyLogs']): number {
   const sorted = [...dailyLogs]
-    .filter((l) => l.completedRoutineTasks.length > 0 || l.completedGoalSteps.length > 0)
+    .filter((l) => Object.keys(l.routineTaskStates).length > 0 || l.completedGoalSteps.length > 0)
     .map((l) => l.date)
     .sort()
     .reverse()
@@ -27,7 +28,7 @@ export function computeStreak(dailyLogs: AppState['dailyLogs']): number {
     dailyLogs.some(
       (l) =>
         l.date === date &&
-        (l.completedRoutineTasks.length > 0 || l.completedGoalSteps.length > 0)
+        (Object.keys(l.routineTaskStates).length > 0 || l.completedGoalSteps.length > 0)
     )
 
   if (!hasActivity(today)) {
@@ -55,7 +56,7 @@ export function getWeeklyCompletionData(state: AppState) {
   return days.map(({ key, label }) => {
     const log = state.dailyLogs.find((l) => l.date === key)
     const done =
-      (log?.completedRoutineTasks.length ?? 0) + (log?.completedGoalSteps.length ?? 0)
+      (Object.keys(log?.routineTaskStates ?? {}).length) + (log?.completedGoalSteps.length ?? 0)
     return {
       day: label,
       completed: done,
@@ -76,7 +77,7 @@ export function getTodayRoutineProgress(state: AppState, dow: number): number {
   const tasks = blocks.flatMap((b) => b.tasks)
   if (tasks.length === 0) return 0
   const log = state.dailyLogs.find((l) => l.date === todayKey())
-  const done = tasks.filter((t) => log?.completedRoutineTasks.includes(t.id)).length
+  const done = tasks.filter((t) => log?.routineTaskStates[t.id] === 'completed').length
   return Math.round((done / tasks.length) * 100)
 }
 

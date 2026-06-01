@@ -52,8 +52,7 @@ export interface GoalStep {
   title: string
   cadence: GoalCadence
   completedDates: string[]
-}
-
+} 
 export interface Goal {
   id: string
   title: string
